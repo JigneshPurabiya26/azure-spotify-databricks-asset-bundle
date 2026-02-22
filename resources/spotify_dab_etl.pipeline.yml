@@ -1,0 +1,14 @@
+# The main pipeline for spotify_dab
+
+resources:
+  pipelines:
+    spotify_dab_etl:
+      name: spotify_dab_etl
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      root_path: "../src/spotify_dab_etl"
+
+      libraries:
+        - glob:
+            include: ../src/spotify_dab_etl/transformations/**

@@ -1,0 +1,41 @@
+# This is a Databricks asset bundle definition for spotify_dab.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: spotify_dab
+  uuid: f50d93b2-0ad0-49eb-b817-a8bd46ba2d99
+
+include:
+  - resources/*.yml
+  - resources/*/*.yml
+
+# Variable declarations. These variables are assigned in the dev/prod targets below.
+variables:
+  catalog:
+    description: The catalog to use
+  schema:
+    description: The schema to use
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-7405615424286248.8.azuredatabricks.net
+      root_path: /Workspace/Users/shushmita11purabia@gmail.com/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: spot_catalog
+      schema: ${workspace.current_user.short_name}
+    presets:
+      source_linked_deployment: false
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-7405615424286248.8.azuredatabricks.net
+      # We explicitly deploy to /Workspace/Users/shushmita11purabia@gmail.com to make sure we only have a single copy.
+      root_path: /Workspace/PROD/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: spot_catalog
+      schema: prod
+    permissions:
+      - user_name: shushmita11purabia@gmail.com
+        level: CAN_MANAGE
